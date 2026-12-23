@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+# a newer push to a pull request cancels its run in progress; runs on main are never cancelled
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
     # the branch ruleset requires this check by its name
