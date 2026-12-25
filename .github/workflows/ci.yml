@@ -10,7 +10,7 @@ permissions:
 
 # a newer push to a pull request cancels its run in progress; runs on main are never cancelled
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
